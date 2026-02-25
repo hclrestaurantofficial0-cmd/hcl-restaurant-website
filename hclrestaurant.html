@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>HCL Restaurant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{
+font-family: Arial;
+margin:0;
+background:#f2f2f2;
+}
+
+.header{
+background:#b30000;
+color:white;
+padding:20px;
+text-align:center;
+font-size:28px;
+}
+
+.container{
+padding:20px;
+max-width:600px;
+margin:auto;
+background:white;
+border-radius:10px;
+box-shadow:0px 0px 10px gray;
+}
+
+input, select{
+width:100%;
+padding:10px;
+margin:8px 0;
+border-radius:5px;
+border:1px solid gray;
+}
+
+button{
+background:green;
+color:white;
+padding:10px;
+border:none;
+width:100%;
+border-radius:5px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:darkgreen;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+HCL Restaurant 🍽
+</div>
+
+<div class="container">
+<h2>Job Application Form</h2>
+
+<input type="text" id="name" placeholder="Your Name">
+<input type="email" id="email" placeholder="Your Email">
+
+<select id="job">
+<option>Chef</option>
+<option>Assistant Chef</option>
+<option>Waiter / Waitress</option>
+<option>Kitchen Helper</option>
+<option>Cleaner</option>
+<option>Cashier</option>
+<option>Delivery Staff</option>
+</select>
+
+<button onclick="saveData()">Apply Now</button>
+
+<p id="msg"></p>
+
+</div>
+
+<script>
+function saveData(){
+
+var name = document.getElementById("name").value;
+var email = document.getElementById("email").value;
+var job = document.getElementById("job").value;
+
+if(name=="" || email==""){
+alert("Please fill all fields");
+return;
+}
+
+var applications = JSON.parse(localStorage.getItem("applications")) || [];
+
+applications.push({
+name:name,
+email:email,
+job:job
+});
+
+localStorage.setItem("applications", JSON.stringify(applications));
+
+document.getElementById("msg").innerHTML="✅ Application Submitted!";
+}
+</script>
+
+</body>
+</html>
